@@ -1,7 +1,7 @@
 # Omakase Ruby styling for Rails
 inherit_gem: { rubocop-rails-omakase: rubocop.yml }
 
-Naming/PredicateName:
+Naming/PredicatePrefix:
   AllowedMethods:
     - has_access?
     - is_used?
@@ -9,6 +9,7 @@ Naming/PredicateName:
     - is_
     - has_
     - have_
+
   # Method define macros for dynamically generated method.
   MethodDefinitionMacros:
     - define_method

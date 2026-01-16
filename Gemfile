@@ -29,3 +29,9 @@ end
 group :development do
   gem "web-console"
 end
+
+group :test do
+  gem 'rspec-rails'
+  gem 'mongoid-rspec'
+  gem 'rspec-its'
+end
