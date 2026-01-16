@@ -6,6 +6,7 @@ Naming/PredicatePrefix:
     - has_access?
     - is_used?
   NamePrefix:
+    - does_
     - is_
     - has_
     - have_
@@ -135,37 +136,6 @@ Naming/InclusiveLanguage:
     - lib/rubocop/cop/mixin/auto_corrector.rb
     - spec/rubocop/cop/naming/inclusive_language_spec.rb
 
-RSpec:
-  Language:
-    Expectations:
-      - expect_autocorrect_options_for_autocorrect
-      - expect_autocorrect_options_for_autocorrect_all
-      - expect_autocorrect_options_for_fix_layout
-      - expect_correction
-      - expect_feature_loader
-      - expect_no_offenses
-      - expect_offense
-
-RSpec/PredicateMatcher:
-  EnforcedStyle: inflected
-
-RSpec/SpecFilePathFormat:
-  CustomTransform:
-    GitHubActionsFormatter: github_actions_formatter
-    JUnitFormatter: junit_formatter
-    RedundantLetRuboCopConfigNew: redundant_let_rubocop_config_new
-  Exclude:
-    - spec/rubocop/cop/mixin/enforce_superclass_spec.rb
-
-RSpec/MessageSpies:
-  EnforcedStyle: receive
-
-RSpec/NestedGroups:
-  Max: 7
-
-RSpec/MultipleMemoizedHelpers:
-  Enabled: false
-
 Performance/CollectionLiteralInLoop:
   Exclude:
     - 'Rakefile'
@@ -176,32 +146,6 @@ Performance/EndWith:
 
 Performance/StartWith:
   SafeMultiline: false
-
-RSpec/StubbedMock:
-  Enabled: false
-
-InternalAffairs/ExampleDescription:
-  Include:
-    - 'spec/rubocop/cop/**/*.rb'
-
-InternalAffairs/ExampleHeredocDelimiter:
-  Include:
-    - 'spec/rubocop/cop/**/*.rb'
-
-InternalAffairs/UndefinedConfig:
-  Include:
-    - 'lib/rubocop/cop/**/*.rb'
-  Exclude:
-    - 'lib/rubocop/cop/correctors/**/*.rb'
-    - 'lib/rubocop/cop/mixin/**/*.rb'
-
-InternalAffairs/StyleDetectedApiUse:
-  Exclude:
-    - 'lib/rubocop/cop/mixin/percent_array.rb'
-
-InternalAffairs/NumblockHandler:
-  Exclude:
-    - 'lib/rubocop/cop/internal_affairs/*.rb'
 
 Gemspec/DependencyVersion:
   Enabled: true
@@ -243,12 +187,3 @@ Layout/IndentationConsistency:
 Style/BlockDelimiters:
   Exclude:
     - 'spec/**/*_spec.rb'
-
-RSpec/BeforeAfterAll:
-  Enabled: false
-
-RSpec/InstanceVariable:
-  Enabled: false
-
-RSpec/LeadingSubject:
-  Enabled: false
