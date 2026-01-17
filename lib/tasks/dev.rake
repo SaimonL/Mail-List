@@ -7,7 +7,7 @@ namespace :dev do
     user = User.create(
       first_name: 'Tom',
       last_name: 'Jerry',
-      email: 'tj@example.com',
+      email: 'jd@example.com',
       password: 'UMCd12xs',
       confirmed_at: Time.now
     )

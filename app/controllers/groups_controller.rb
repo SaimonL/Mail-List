@@ -1,10 +1,10 @@
 class GroupsController < ApplicationController
   before_action :authenticate_user!
-  before_action :set_group, only: %i[ show edit update destroy ]
+  before_action :find_group, only: %i[ show edit update destroy ]
 
   # GET /groups
   def index
-    @groups = Group.all
+    @groups = current_user.groups.all
   end
 
   # GET /groups/1
@@ -13,7 +13,7 @@ class GroupsController < ApplicationController
 
   # GET /groups/new
   def new
-    @group = Group.new
+    @group = current_user.groups.new
   end
 
   # GET /groups/1/edit
@@ -22,10 +22,11 @@ class GroupsController < ApplicationController
 
   # POST /groups
   def create
-    @group = Group.new(group_params)
+    @group = current_user.groups.new(group_params)
+    @group.user = current_user
 
     if @group.save
-      redirect_to @group, notice: "Group was successfully created."
+      redirect_to @group, notice: 'Group was successfully created.'
     else
       render :new, status: :unprocessable_content
     end
@@ -34,7 +35,7 @@ class GroupsController < ApplicationController
   # PATCH/PUT /groups/1
   def update
     if @group.update(group_params)
-      redirect_to @group, notice: "Group was successfully updated.", status: :see_other
+      redirect_to @group, notice: 'Group was successfully updated.', status: :see_other
     else
       render :edit, status: :unprocessable_content
     end
@@ -43,17 +44,13 @@ class GroupsController < ApplicationController
   # DELETE /groups/1
   def destroy
     @group.destroy!
-    redirect_to groups_path, notice: "Group was successfully destroyed.", status: :see_other
+    redirect_to groups_path, notice: 'Group was successfully destroyed.', status: :see_other
   end
 
   private
-    # Use callbacks to share common setup or constraints between actions.
-    def set_group
-      @group = Group.find(params.expect(:id))
-    end
 
     # Only allow a list of trusted parameters through.
     def group_params
-      params.expect(group: [ :user_id, :name, :description ])
+      params.expect(group: [ :name, :description ])
     end
 end
