@@ -2,7 +2,7 @@ class Group
   include Mongoid::Document
   include Mongoid::Timestamps
 
-  belongs_to :user, counter_cache: true
+  belongs_to :user
 
   field :name, type: String
   field :description, type: String
