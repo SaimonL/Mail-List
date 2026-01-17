@@ -5,6 +5,8 @@ class Subscription
   belongs_to :user
   belongs_to :group
 
+  has_and_belongs_to_many :consented_emails
+
   field :name, type: String
   field :description, type: String
 
@@ -15,7 +17,9 @@ class Subscription
             uniqueness: { scope: :group_id },
             length: { maximum: 255 }
 
-  validates :description,
-            presence: true,
-            length: { maximum: 2048 }
+  validates :description, length: { maximum: 2048 }
+
+  def emails
+    consented_emails.by_active.pluck(:email)
+  end
 end

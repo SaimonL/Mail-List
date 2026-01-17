@@ -14,6 +14,10 @@ namespace :dev do
 
     group = user.groups.first
 
+    consented_email = ConsentedEmail.create(user:, email: 'tj@example.com')
+
     subscription = Subscription.create(user:, group:, name: 'Game Bear')
+    subscription.consented_emails << consented_email
+    subscription.save
   end
 end
