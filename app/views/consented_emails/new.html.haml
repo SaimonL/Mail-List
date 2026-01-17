@@ -1,0 +1,10 @@
+- content_for :title, "New consented email"
+
+%h1 New consented email
+
+= render "form", consented_email: @consented_email
+
+%br
+
+%div
+  = link_to "Back to consented emails", consented_emails_path

@@ -1,0 +1,13 @@
+%p{style: "color: green"}= notice
+
+- content_for :title, "Consented emails"
+
+%h1 Consented emails
+
+%div{id: "consented_emails"}
+  - @consented_emails.each do |consented_email|
+    = render consented_email
+    %p
+      = link_to "Show this consented email", consented_email
+
+= link_to "New consented email", new_consented_email_path

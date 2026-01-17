@@ -1,0 +1,20 @@
+class ConsentedEmail
+  include Mongoid::Document
+  include Mongoid::Timestamps
+
+  belongs_to :user
+
+  field :email, type: String
+  field :unconsented_at, type: Time
+
+  # Index
+  index({ email: 1 }, unique: false, background: true)
+  index({ unconsented_at: 1 }, unique: false, background: true)
+
+  validates :email,
+            presence: true,
+            uniqueness: { scope: :user_id, case_sensitive: false },
+            length: { minimum: 5, maximum: 512 }
+
+  scope :by_active, -> { where(unconsented_at: nil) }
+end

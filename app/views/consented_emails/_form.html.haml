@@ -1,0 +1,23 @@
+= form_with(model: consented_email) do |form|
+  - if consented_email.errors.any?
+    %div{style: "color: red"}
+      %h2= "#{pluralize(consented_email.errors.count, "error")} prohibited this consented_email from being saved:"
+
+      %ul
+        - consented_email.errors.each do |error|
+          %li= error.full_message
+
+  %div
+    = form.label :user_id, style: "display: block"
+    = form.text_field :user_id
+
+  %div
+    = form.label :email, style: "display: block"
+    = form.text_field :email
+
+  %div
+    = form.label :unconsented_at, style: "display: block"
+    = form.datetime_field :unconsented_at
+
+  %div
+    = form.submit

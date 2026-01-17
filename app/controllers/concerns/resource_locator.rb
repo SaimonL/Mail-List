@@ -8,4 +8,8 @@ module ResourceLocator
   def find_group
     @group = current_user.groups.find(params[:group_id] || params[:id])
   end
+
+  def find_consented_email
+    @consented_email = current_user.consented_emails.find(params[:consented_email_id] || params[:id])
+  end
 end

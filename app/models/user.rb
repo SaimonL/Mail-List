@@ -3,6 +3,7 @@ class User
   include Mongoid::Timestamps
 
   has_many :groups, dependent: :destroy
+  has_many :consented_emails, dependent: :destroy
 
   # Include default devise modules. Others available are:
   # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable

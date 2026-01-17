@@ -1,0 +1,10 @@
+%p{style: "color: green"}= notice
+
+= render @consented_email
+
+%div
+  = link_to "Edit this consented email", edit_consented_email_path(@consented_email)
+  |
+  = link_to "Back to consented emails", consented_emails_path
+
+  = button_to "Destroy this consented email", @consented_email, method: :delete
