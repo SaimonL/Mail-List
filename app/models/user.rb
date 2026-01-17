@@ -4,6 +4,7 @@ class User
 
   has_many :groups, dependent: :destroy
   has_many :consented_emails, dependent: :destroy
+  has_many :subscriptions, dependent: :destroy
 
   # Include default devise modules. Others available are:
   # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable

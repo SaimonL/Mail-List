@@ -4,6 +4,8 @@ class Group
 
   belongs_to :user
 
+  has_many :subscriptions, dependent: :destroy
+
   field :name, type: String
   field :description, type: String
 

@@ -13,5 +13,7 @@ namespace :dev do
     )
 
     group = user.groups.first
+
+    subscription = Subscription.create(user:, group:, name: 'Game Bear')
   end
 end
