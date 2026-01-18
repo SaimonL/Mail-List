@@ -4,7 +4,7 @@ class ConsentedEmailsController < ApplicationController
 
   # GET /consented_emails
   def index
-    @consented_emails = current_user.consented_emails.only(:id, :email, :unconsented_at)
+    @consented_emails = current_user.consented_emails.by_name.only(:id, :email, :unconsented_at)
   end
 
   # GET /consented_emails/1

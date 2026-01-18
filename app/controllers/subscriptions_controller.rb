@@ -51,7 +51,13 @@ class SubscriptionsController < ApplicationController
   end
 
   def add_email
-    email = modify_email_params[:email]
+    email = params[:email]
+
+    if email.blank?
+      redirect_to @subscription, alert: 'Please specify a valid email address.'
+      return true
+    end
+
     consented_email = current_user.consented_emails.find_or_create_by(email: email.downcase.strip)
 
     @subscription.consented_emails << consented_email
@@ -61,15 +67,13 @@ class SubscriptionsController < ApplicationController
   end
 
   def remove_email
-    email = modify_email_params[:email]
-    consented_email = current_user.consented_emails.find_by(email: email.downcase.strip)
+    consented_email = current_user.consented_emails.find_by(id: params[:consented_email_id])
 
     if consented_email.blank?
       redirect_to @subscription, alert: 'Email was not found for this Subscription.'
       return true
     end
 
-    # Remove from @subscription
     @subscription.delete(consented_email)
     @subscription.save
 

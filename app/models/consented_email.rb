@@ -18,6 +18,7 @@ class ConsentedEmail
             length: { minimum: 5, maximum: 512 }
 
   scope :by_active, -> { where(unconsented_at: nil) }
+  scope :by_name, -> { order(email: :asc) }
 
   before_save :normalize_email
 

@@ -1,13 +1,24 @@
-- content_for :title, "Consented emails"
+- content_for :title, "Consented Emails"
 
 %h1 Consented Emails
 
-%div{id: "consented_emails"}
-  - @consented_emails.each do |consented_email|
-    = render consented_email
-    %p
-      = link_to "Show this consented email", consented_email
+%table.table
+  %thead
+    %tr
+      %th Email
+      %th Un Consented
+      %th Actions
 
-    %br
+  %tbody
+    - @consented_emails.each do |consented_email|
+      %tr
+        %td= link_to consented_email.email, consented_email
+        %td= consented_email.unconsented_at
+        %td
+          = link_to 'Edit', edit_consented_email_path(consented_email)
+          \|
+          = link_to 'Delete', consented_email, data: { turbo_method: :delete, confirm: 'Are you sure?' }
 
-= link_to "New consented email", new_consented_email_path
+%br
+
+= link_to "New Consented Email", new_consented_email_path

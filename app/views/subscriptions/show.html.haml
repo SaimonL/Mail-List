@@ -6,3 +6,36 @@
   = link_to "Back to subscriptions", subscriptions_path
 
   = button_to "Destroy this subscription", @subscription, method: :delete
+
+%br
+%hr
+%br
+
+%h3 Add Email
+
+= form_tag(subscription_add_email_path(@subscription), method: :post) do |f|
+  = label_tag :email
+  = email_field_tag :email
+
+  = submit_tag 'Add Email'
+
+%br
+%hr
+%br
+
+%h3 Emails List
+
+%table.table
+  %thead
+    %tr
+      %th Email
+      %th Remove
+
+  %tbody
+    - @subscription.consented_emails.by_active.each do |consented_email|
+      %tr
+        %td= consented_email.email
+        %td
+          = link_to 'Remove',
+            subscription_remove_email_path(@subscription, consented_email_id: consented_email.id),
+            data: { turbo_method: :delete, confirm: 'Are you sure?' }
