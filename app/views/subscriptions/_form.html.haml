@@ -8,12 +8,8 @@
           %li= error.full_message
 
   %div
-    = form.label :user_id, style: "display: block"
-    = form.text_field :user_id
-
-  %div
     = form.label :group_id, style: "display: block"
-    = form.text_field :group_id
+    = form.collection_select :group_id, @groups, :id, :name, { include_blank: false }
 
   %div
     = form.label :name, style: "display: block"

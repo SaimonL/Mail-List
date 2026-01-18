@@ -1,17 +1,19 @@
 %div{id: dom_id(subscription)}
   %p
-    %strong User:
-    = subscription.user_id
-
-  %p
     %strong Group:
-    = subscription.group_id
+    = subscription.group.name
 
   %p
     %strong Name:
     = subscription.name
 
-  %p
-    %strong Description:
-    = subscription.description
+  - unless subscription.description.blank?
+    %p
+      %strong Description:
+      = subscription.description
 
+%h4 Emails
+
+%ol
+  - subscription.emails.each do |email|
+    %li= email

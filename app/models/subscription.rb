@@ -20,6 +20,8 @@ class Subscription
 
   validates :description, length: { maximum: 2048 }
 
+  scope :by_name, -> { order(name: :asc) }
+
   def emails
     consented_emails.by_active.pluck(:email)
   end

@@ -4,7 +4,7 @@ class GroupsController < ApplicationController
 
   # GET /groups
   def index
-    @groups = current_user.groups.all
+    find_groups
   end
 
   # GET /groups/1

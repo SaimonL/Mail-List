@@ -18,4 +18,6 @@ class Group
   index({ name: 1 }, unique: false)
 
   validates :description, length: { maximum: 1024 }
+
+  scope :by_name, -> { order(name: :asc) }
 end
