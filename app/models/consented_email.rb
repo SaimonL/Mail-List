@@ -17,4 +17,12 @@ class ConsentedEmail
             length: { minimum: 5, maximum: 512 }
 
   scope :by_active, -> { where(unconsented_at: nil) }
+
+  before_save :normalize_email
+
+  private
+
+    def normalize_email
+      self.email = email.downcase.strip
+    end
 end
