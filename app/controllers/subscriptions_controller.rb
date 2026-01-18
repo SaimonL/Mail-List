@@ -1,7 +1,7 @@
 class SubscriptionsController < ApplicationController
   before_action :authenticate_user!
   before_action :find_groups, only: %i[ new create edit update ]
-  before_action :find_subscription, only: %i[ show edit update destroy ]
+  before_action :find_subscription, only: %i[ show edit update add_email remove_email destroy ]
 
   # GET /subscriptions
   def index
@@ -50,10 +50,40 @@ class SubscriptionsController < ApplicationController
     redirect_to subscriptions_path, notice: 'Subscription was successfully destroyed.', status: :see_other
   end
 
+  def add_email
+    email = modify_email_params[:email]
+    consented_email = current_user.consented_emails.find_or_create_by(email: email.downcase.strip)
+
+    @subscription.consented_emails << consented_email
+    @subscription.save
+
+    redirect_to @subscription, notice: 'Email was added to Subscription successfully.'
+  end
+
+  def remove_email
+    email = modify_email_params[:email]
+    consented_email = current_user.consented_emails.find_by(email: email.downcase.strip)
+
+    if consented_email.blank?
+      redirect_to @subscription, alert: 'Email was not found for this Subscription.'
+      return true
+    end
+
+    # Remove from @subscription
+    @subscription.delete(consented_email)
+    @subscription.save
+
+    redirect_to @subscription, notice: 'Email was removed from Subscription successfully.'
+  end
+
   private
 
     # Only allow a list of trusted parameters through.
     def subscription_params
       params.expect(subscription: [ :user_id, :group_id, :name, :description ])
+    end
+
+    def modify_email_params
+      params.expect(subscription: [ :email ])
     end
 end

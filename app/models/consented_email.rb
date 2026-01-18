@@ -14,6 +14,7 @@ class ConsentedEmail
   validates :email,
             presence: true,
             uniqueness: { scope: :user_id, case_sensitive: false },
+            format: { with: URI::MailTo::EMAIL_REGEXP, message: 'is not a valid email format' },
             length: { minimum: 5, maximum: 512 }
 
   scope :by_active, -> { where(unconsented_at: nil) }
