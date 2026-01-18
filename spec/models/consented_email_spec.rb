@@ -5,7 +5,7 @@ RSpec.describe ConsentedEmail, type: :model do
     it { is_expected.to be_mongoid_document }
     it { is_expected.to have_timestamps }
 
-    it { is_expected.to have_index_for(name: 1).with_options(unique: false) }
+    it { is_expected.to have_index_for(email: 1).with_options(unique: false) }
     it { is_expected.to have_index_for(unconsented_at: 1).with_options(unique: false) }
   end
 

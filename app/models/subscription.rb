@@ -10,8 +10,9 @@ class Subscription
   field :name, type: String
   field :description, type: String
 
-  validates :user, presence: true
+  index({ name: 1 }, unique: false)
 
+  validates :user, presence: true
   validates :name,
             presence: true,
             uniqueness: { scope: :group_id },
