@@ -20,7 +20,10 @@ jobs:
 
       - name: Scan for common Rails security vulnerabilities using static analysis
         run: bin/brakeman --no-pager
-      
+
+      - name: Clear Bootsnap cache
+        run: rm -rf tmp/cache/bootsnap*
+
       - name: Scan for known security vulnerabilities in gems used
         run: bin/bundler-audit
       
