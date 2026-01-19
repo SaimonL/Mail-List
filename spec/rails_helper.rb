@@ -39,7 +39,7 @@ RSpec.configure do |config|
   #   Rails.root.join('spec/fixtures')
   # ]
 
-  # RSpec Rails uses metadata to mix in different behaviours to your tests,
+  # RSpec Rails uses metadata to mix in different behaviors to your tests,
   # for example enabling you to call `get` and `post` in request specs. e.g.:
   #
   #     RSpec.describe UsersController, type: :request do
@@ -49,11 +49,11 @@ RSpec.configure do |config|
   # The different available types are documented in the features, such as in
   # https://rspec.info/features/8-0/rspec-rails
   #
-  # You can also this infer these behaviours automatically by location, e.g.
-  # /spec/models would pull in the same behaviour as `type: :model` but this
-  # behaviour is considered legacy and will be removed in a future version.
+  # You can also this infer these behaviors automatically by location, e.g.
+  # /spec/models would pull in the same behavior as `type: :model` but this
+  # behavior is considered legacy and will be removed in a future version.
   #
-  # To enable this behaviour uncomment the line below.
+  # To enable this behavior uncomment the line below.
   # config.infer_spec_type_from_file_location!
 
   # Filter lines from Rails gems in backtraces.
