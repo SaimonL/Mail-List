@@ -13,7 +13,7 @@ development:
       # Provides the hosts the default client can connect to. Must be an array
       # of host:port pairs. (required)
       hosts:
-        - localhost:27017
+        - <%= ENV.fetch('DB_HOST', 'localhost:27017') %>
       options:
         # Note that all options listed below are Ruby driver client options (the mongo gem).
         # Please refer to the driver documentation of the version of the mongo gem you are using
@@ -171,7 +171,7 @@ development:
     # Mark belongs_to associations as required by default, so that saving a
     # model with a missing belongs_to association will trigger a validation
     # error.
-    # belongs_to_required_by_default: true
+    belongs_to_required_by_default: true
 
     # Set the global discriminator key.
     # discriminator_key: "_type"
@@ -246,7 +246,7 @@ development:
     # log_level: :info
 
     # Store BigDecimals as Decimal128s instead of strings in the db.
-    # map_big_decimal_to_decimal128: true
+    map_big_decimal_to_decimal128: true
 
     # Preload all models in development, needed when models use inheritance.
     preload_models: true
@@ -269,7 +269,7 @@ development:
     scope_overwrite_exception: true
 
     # Return stored times as UTC.
-    use_utc: false
+    use_utc: true
 
   # Configure Driver-specific options. (optional)
   driver_options:
@@ -302,6 +302,7 @@ test:
         min_pool_size: 5
         retry_interval: 0
         max_retries: 1
+        use_utc: true
 
         read:
           mode: :primary
