@@ -21,9 +21,6 @@ jobs:
       - name: Scan for common Rails security vulnerabilities using static analysis
         run: bin/brakeman --no-pager
 
-      - name: Clear Bootsnap cache
-        run: rm -rf tmp/cache/bootsnap*
-
       - name: Scan for known security vulnerabilities in gems used
         run: bin/bundler-audit
       
@@ -68,3 +65,18 @@ jobs:
       - name: Lint code for consistent style
         run: bin/rubocop -f github
 
+  test:
+    runs-on: ubuntu-latest
+    env:
+      RAILS_ENV: test
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+
+      - name: Rspec Test
+        run: bin/rspec spec
